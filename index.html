@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Academia Movimento - Caixa</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="login-screen" class="card">
+        <div class="header-perfil">
+            <img src="logo.png" class="logo-caixa" alt="Logo">
+            <h3>Login de Operador</h3>
+        </div>
+        <input type="text" id="user-login" placeholder="Usuário">
+        <input type="password" id="pass-login" placeholder="Senha">
+        <button class="btn-main" onclick="login()">ENTRAR NO CAIXA</button>
+        <p class="link-black" onclick="showScreen('register-screen')">Criar novo acesso</p>
+    </div>
+
+    <div id="register-screen" class="card" style="display:none;">
+        <div class="header-perfil"><h3>Novo Operador</h3></div>
+        <input type="text" id="user-reg" placeholder="Nome">
+        <input type="password" id="pass-reg" placeholder="Senha">
+        <button class="btn-main" onclick="register()">CADASTRAR</button>
+        <p class="link-black" onclick="showScreen('login-screen')">Voltar ao Login</p>
+    </div>
+
+    <div id="caixa-screen" class="card-caixa" style="display:none;">
+        <div class="header-perfil">
+            <img src="logo.png" style="width: 70px;">
+            <p>Operador: <b id="display-user">---</b></p>
+        </div>
+        <div class="grid">
+            <label>Recibos (Soma +)</label>
+            <input type="text" id="ent_recibos" oninput="calcular()" placeholder="Ex: 50+20">
+            
+            <label>Gastos R$</label>
+            <input type="text" id="gastos_val" oninput="calcular()" value="0">
+            
+            <div class="section-title">DETALHAMENTO DE ENTRADAS</div>
+            <input type="number" id="f_dinheiro" oninput="calcular()" placeholder="Dinheiro">
+            <input type="number" id="f_pix" oninput="calcular()" placeholder="Pix">
+            <input type="number" id="f_rec" oninput="calcular()" placeholder="Recorrência">
+            <input type="number" id="f_cred" oninput="calcular()" placeholder="Cartão Crédito">
+            <input type="number" id="f_deb" oninput="calcular()" placeholder="Cartão Débito">
+        </div>
+        <div class="total-container">
+            <span>TOTAL FINAL EM CAIXA</span>
+            <span class="total-value" id="total-final">R$ 0,00</span>
+        </div>
+        <button class="btn-main no-print" onclick="window.print()">🖨️ IMPRIMIR RECIBO</button>
+        <button class="link-black no-print" style="border:none; background:none; width:100%" onclick="location.reload()">Sair do Sistema</button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
